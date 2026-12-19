@@ -59,6 +59,11 @@ npm run lint                  # Run ESLint
 npm run format                # Format code with Prettier
 ```
 
+## CI and Releases
+- `.github/workflows/go.yml` vets/tests the Go code and, on pushes to `main` and `v*` tags, pushes `ghcr.io/timothydodd/mailvoid` (API) and `ghcr.io/timothydodd/mailvoid-smtp` (`:<short sha>`, `:latest` from main, `:<version>` from a tag)
+- Its `drydock` job (self-hosted `runs-on: drydock` runner in the home k3s cluster) copies both images to Drydock as `mailvoid/api` and `mailvoid/smtp` (`:latest` / `:<version>`) and publishes each tag as a Drydock release (notes: the GitHub release body, else the tag message, else the commit list)
+- Cut a release: `git tag v0.3.0 && git push origin v0.3.0` (or `gh release create v0.3.0 --notes ...`)
+
 ## Configuration
 
 ### Backend Configuration
